@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cumpleañeros Promoción 1990</title>
+<meta name="claude:search" content="Calendario de cumpleaños de la Promoción 1990 del Liceo José Paz González. Muestra los próximos cumpleaños, permite buscar por nombre y recorrer los doce meses en tarjetas festivas.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--ink:#25213b;--soft:#6d6784;--line:#eadfce;--accent:#c2366b;--gold:#f2b134}
+@media(prefers-color-scheme:dark){:root{--bg:#17142a;--card:#221e3b;--ink:#f4efe6;--soft:#b3adc9;--line:#373156;--accent:#ff7fab;--gold:#f7c25a}}
+:root[data-theme="dark"]{--bg:#17142a;--card:#221e3b;--ink:#f4efe6;--soft:#b3adc9;--line:#373156;--accent:#ff7fab;--gold:#f7c25a}
+:root[data-theme="light"]{--bg:#fbf6ee;--card:#fff;--ink:#25213b;--soft:#6d6784;--line:#eadfce;--accent:#c2366b;--gold:#f2b134}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.15}
+main{max-width:1060px;margin:auto;padding:0 16px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;padding:44px 16px 32px;background:#2b2150;color:#fff;border-bottom:8px solid var(--gold);background-image:radial-gradient(#f2b134 3px,transparent 4px),radial-gradient(#ff7fab 3px,transparent 4px),radial-gradient(#5fd0c5 3px,transparent 4px);background-size:97px 89px,131px 113px,113px 137px;background-position:10px 12px,60px 40px,30px 80px}
+header h1{font-size:clamp(2.4rem,9vw,4.6rem);font-weight:800}
+header p{margin:8px 0 0;font-size:1.1rem}
+</style>
+<header>
+<h1>🎂 Cumpleañeros</h1>
+<p>🎓 Promoción 1990 · Liceo José Paz González</p>
+</header>
+<main>
+<style>
+#prox{margin:28px 0}#prox h2{margin-bottom:12px}
+.next{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.n{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:14px 16px}
+.n b{display:block;font-family:Fraunces,serif;font-size:1.3rem}.n span{color:var(--soft)}.n em{display:block;font-style:normal;font-weight:700;color:var(--accent)}
+</style>
+<section id="prox"><h2>Próximos cumpleaños</h2><div class="next" id="next"></div></section>
+<style>
+.tools{margin:0 0 20px}.tools input{width:100%;font:inherit;padding:12px 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.tools input:focus{outline:3px solid var(--accent);outline-offset:1px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+nav button{font:inherit;font-weight:700;font-size:.9rem;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav button.hoy{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));align-items:start}
+.m{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;scroll-margin-top:12px}
+.m h3{display:flex;justify-content:space-between;font-size:1.35rem;padding-bottom:8px;border-bottom:3px dotted var(--gold)}
+.m h3 small{font:400 .85rem Nunito,sans-serif;color:var(--soft);align-self:center}
+.m ul{list-style:none;margin:8px 0 0;padding:0}
+.m li{display:flex;gap:10px;align-items:center;padding:4px 6px;border-radius:10px}
+.d{font:800 1.1rem Fraunces,serif;color:var(--accent);width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+li.today{background:var(--gold);color:#25213b}li.today .d{color:#25213b}
+footer{text-align:center;color:var(--soft);margin-top:32px}
+</style>
+<div class="tools"><input id="q" type="search" placeholder="🔍 Busca un nombre…" aria-label="Buscar por nombre"><nav id="nav" aria-label="Meses"></nav></div>
+<div class="grid" id="grid"></div>
+<p id="none" hidden>No se encontró ningún nombre.</p>
+<footer>🥳 ¡Felicidades a toda la Promoción 1990! 🥂🍻</footer>
+</main>
+<script>
+const M=[["🌸","Enero","13m Einstein Chirino;16f Nancy Acurero;16f Beatriz Reverol;20f Surella Yedra"],
+["💝","Febrero","16f Yineth Alaña;27m Jorge Alvarado"],
+["🌷","Marzo","3m Abdenago Zambrano;4m Fernando Estarita;5m Jiurge Jiménez;18f Nancy González;24f Yenny Milanéz;26f Yoselin Urdaneta"],
+["🌼","Abril","3m Orland Oquendo;6f Lisneth Ferrer;10m Alexander Vicuña;14f Flor Velarde;16f Dianelis Miralles;16m Franklin Molleda;25f Eliseth Torres;27f Ninoska Reyes"],
+["🌺","Mayo","2f Eneidy Rodríguez;3m Dionis Urdaneta;5m Helimir López;10m Romer Luzardo;16m Nixon Gómez;22m José Isaac Geizzelez;24f Kairene Izquierdo"],
+["☀️","Junio","13m Reinaldo Briceño;21m José Antonio Velásquez;28f Belén Sánchez;29f Neyla Luzardo"],
+["🌴","Julio","5f María Lourdes Geizzelez;9m Robert Sangronis;14f Andreina Urdaneta;15m Emil Díaz;19b Jorge Sthormes;29f Débora Girardoth;31f Yelitza González"],
+["🌻","Agosto","6f Betzabeth Rivera;6f Mervin Sánchez;7m Gumercindo Matos;8f Mariela Vezga;14m Jenkins Ávila"],
+["🍁","Septiembre","3f Sylvia Pérez;11m José Hernández;12m Malvin Delgado;21f Ariyuris García;24f Maribel Medina;29m Jogli Palencia"],
+["🎃","Octubre","22m Jean C. Esis;29m Douglas Reyes"],
+["🍂","Noviembre","11f Yacelany Morales;18f María Carvajal;23f Marianny Torres;24f Maygualida Díaz;28f Fanny Granadillo"],
+["🎄","Diciembre","5f Yuleidy Romero;19m Marcial Pereira;21f Lisbeth Anciani;27f Endri Cancelo;27m Arturo Chiquito;30f Naibelyn Jiménez;31f Rosalba Alvarado"]];
+const icon={f:"🥂",m:"🍻",b:"🍺"},$=id=>document.getElementById(id);
+const P=M.flatMap((m,i)=>m[2].split(";").map(s=>{const[,d,k,n]=s.match(/^(\d+)(\w) (.+)$/);return{m:i,d:+d,k,n}}));
+const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const days=p=>{let t=new Date(today.getFullYear(),p.m,p.d);if(t<today)t.setFullYear(t.getFullYear()+1);return Math.round((t-today)/864e5)};
+const sorted=[...P].sort((a,b)=>days(a)-days(b)),limit=days(sorted[3]);
+$("next").innerHTML=sorted.filter(p=>days(p)<=limit).map(p=>{const x=days(p);return `<div class="n"><b>${icon[p.k]} ${p.n}</b><span>${p.d} de ${M[p.m][1].toLowerCase()}</span><em>${x==0?"🎉 ¡Es hoy!":x==1?"Mañana":"Faltan "+x+" días"}</em></div>`}).join("");
+function draw(){const q=norm($("q").value.trim());let h="";M.forEach((m,i)=>{const l=P.filter(p=>p.m==i&&norm(p.n).includes(q));if(!l.length)return;
+h+=`<section class="m" id="m${i}"><h3>${m[0]} ${m[1]}<small>${l.length}</small></h3><ul>${l.map(p=>`<li class="${days(p)==0?"today":""}"><span class="d">${p.d}</span><span>${icon[p.k]}</span><span>${p.n}</span></li>`).join("")}</ul></section>`});
+$("grid").innerHTML=h;$("none").hidden=!!h}
+M.forEach((m,i)=>{const b=document.createElement("button");b.textContent=m[1].slice(0,3);if(i==today.getMonth())b.className="hoy";
+b.onclick=()=>{$("q").value="";draw();$("m"+i).scrollIntoView({behavior:"smooth"})};$("nav").append(b)});
+$("q").oninput=draw;draw();
+</script>
+</body>
+</html>
